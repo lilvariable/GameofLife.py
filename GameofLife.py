@@ -31,6 +31,12 @@ def update_grid(grid):
 def animate(frame, img, grid):
     """Update function for animation."""
     new_grid = update_grid(grid)
+
+        # Check if grid has stopped changing
+    if np.array_equal(grid, new_grid):
+        print("No activity detected. Restarting simulation...")
+        new_grid = initialize_grid(GRID_SIZE, PROB_ALIVE)
+        
     img.set_data(new_grid)
     grid[:] = new_grid[:]  # Update grid in place
     return img,
